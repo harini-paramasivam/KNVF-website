@@ -50,3 +50,11 @@ body {
   animation: knvfShadeBottomToTop 6.5s ease-in-out infinite;
   will-change: transform, opacity;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

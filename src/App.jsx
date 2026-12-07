@@ -4,6 +4,7 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Programs from "./components/Programs";
 import FeedingHopePage from "./components/FeedingHopePage";
+import Gallery from "./components/Gallery";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
@@ -72,36 +73,7 @@ function App() {
             <Programs
               onOpenFeedingHope={() => navigateTo("/programs/feeding-hope")}
             />
-            <section id="gallery" className="py-12 sm:py-16 px-5">
-              <div className="max-w-5xl mx-auto">
-                <h2 className="text-2xl sm:text-3xl font-bold text-center text-white mb-8">
-                  Gallery
-                </h2>
-                <div className="grid sm:grid-cols-3 gap-6">
-                  <div className="overflow-hidden rounded-2xl bg-white/12 border border-white/25 p-3 shadow-lg">
-                    <img
-                      src="/Amma.jpeg"
-                      alt="Dhayavu Prabhavathi Amma"
-                      className="w-full h-56 object-cover rounded-xl"
-                    />
-                  </div>
-                  <div className="overflow-hidden rounded-2xl bg-white/12 border border-white/25 p-3 shadow-lg">
-                    <img
-                      src="/feeding-hope-banner.png"
-                      alt="Annadhanam - Feeding Hope"
-                      className="w-full h-56 object-cover rounded-xl"
-                    />
-                  </div>
-                  <div className="overflow-hidden rounded-2xl bg-white/12 border border-white/25 p-3 shadow-lg">
-                    <img
-                      src="/vallalar.png"
-                      alt="Arutprakasa Vallalar"
-                      className="w-full h-56 object-contain bg-[#1a1816] rounded-xl"
-                    />
-                  </div>
-                </div>
-              </div>
-            </section>
+            <Gallery />
             <Contact />
           </main>
         )}
