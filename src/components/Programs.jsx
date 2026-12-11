@@ -18,8 +18,8 @@ export default function Programs({ onOpenFeedingHope }) {
   ];
 
   return (
-    <section id="programs" className="py-12 sm:py-16 px-5">
-      <div className="max-w-5xl mx-auto">
+    <section id="programs" className="py-10 sm:py-12 px-5 sm:px-6">
+      <div className="max-w-[1200px] mx-auto">
         {/* Featured Program Card: Feeding Hope (matches Video 2 reference) */}
         <div className="relative overflow-hidden max-w-md sm:max-w-xl mx-auto rounded-3xl bg-gradient-to-b from-[#d4502e] via-[#dc5e36] to-[#e36c40] border border-white/25 p-5 sm:p-7 shadow-[0_14px_40px_rgba(0,0,0,0.20)]">
           <div aria-hidden="true" className="knvf-shade-sweep" />

@@ -4,6 +4,7 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Programs from "./components/Programs";
 import FeedingHopePage from "./components/FeedingHopePage";
+import ClassesPage from "./components/ClassesPage";
 import Gallery from "./components/Gallery";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -53,12 +54,15 @@ function App() {
   };
 
   const isFeedingHope = FEEDING_HOPE_ROUTES.has(path);
+  const isClassesPage = path === "/classes";
 
   return (
     <div className="min-h-screen flex flex-col knvf-gradient text-white">
       <Navbar
+        currentPath={path}
         onNavigateHome={() => navigateTo("/")}
         onNavigateSection={(id) => navigateTo("/", id)}
+        onNavigateClasses={() => navigateTo("/classes")}
       />
 
       <div className="flex-1">
@@ -66,6 +70,8 @@ function App() {
           <FeedingHopePage
             onBackToPrograms={() => navigateTo("/", "programs")}
           />
+        ) : isClassesPage ? (
+          <ClassesPage />
         ) : (
           <main>
             <Hero onNavigateSection={(id) => navigateTo("/", id)} />

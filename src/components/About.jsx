@@ -1,12 +1,12 @@
 export default function About() {
   return (
-    <section id="about" className="py-16 sm:py-20 px-5">
+    <section id="about" className="pt-2 pb-12 sm:pt-4 sm:pb-14 px-5 sm:px-6">
       <div
         id="amma"
-        className="max-w-5xl mx-auto rounded-3xl bg-white text-black border border-black/10 p-6 sm:p-10 shadow-[0_12px_40px_rgba(0,0,0,0.12)]"
+        className="max-w-[1200px] mx-auto rounded-3xl bg-white text-black border border-black/10 p-6 sm:p-9 lg:p-11 shadow-[0_12px_40px_rgba(0,0,0,0.12)]"
       >
-        <div className="grid md:grid-cols-[240px_1fr] gap-8 sm:gap-10 items-start">
-          <div className="flex justify-center">
+        <div className="grid md:grid-cols-[240px_1fr] lg:grid-cols-[260px_1fr] gap-8 lg:gap-12 items-start">
+          <div className="flex justify-center md:justify-start">
             <img
               src="/Amma.jpeg"
               alt="Dhayavu Prabhavathi Amma"
