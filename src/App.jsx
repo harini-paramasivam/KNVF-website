@@ -30,7 +30,7 @@ function scrollToSectionById(sectionId, behavior = "smooth") {
       return;
     }
     attempts += 1;
-    if (attempts < 10) {
+    if (attempts < 60) {
       requestAnimationFrame(tryScroll);
     }
   };
@@ -60,19 +60,28 @@ function App() {
 
   const navigateTo = (targetPath, sectionId = null) => {
     const normalized = normalizePath(targetPath);
+    const currentNormalized = normalizePath(window.location.pathname);
     const nextUrl = sectionId ? `${normalized}#${sectionId}` : normalized;
     if (
-      normalizePath(window.location.pathname) !== normalized ||
+      currentNormalized !== normalized ||
       window.location.hash !== (sectionId ? `#${sectionId}` : "")
     ) {
       window.history.pushState({}, "", nextUrl);
     }
     setPath(normalized);
 
-    if (sectionId) {
-      scrollToSectionById(sectionId, "smooth");
-    } else {
+    if (!sectionId) {
       window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+
+    if (normalized !== currentNormalized) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    // ClassesPage handles its own mount hash scroll once its lazy chunk renders
+    if (normalized !== "/classes" || currentNormalized === "/classes") {
+      scrollToSectionById(sectionId, "smooth");
     }
   };
 
@@ -103,7 +112,11 @@ function App() {
           </Suspense>
         ) : (
           <main>
-            <Hero onNavigateSection={(id) => navigateTo("/", id)} />
+            <Hero
+              onNavigateRegister={() =>
+                navigateTo("/classes", "class-registration")
+              }
+            />
             <About />
             <Programs
               onOpenFeedingHope={() => navigateTo("/programs/feeding-hope")}

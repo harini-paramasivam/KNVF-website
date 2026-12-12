@@ -1,6 +1,6 @@
 import { FaWhatsapp } from "react-icons/fa";
 
-export default function Hero({ onNavigateSection }) {
+export default function Hero({ onNavigateRegister }) {
   return (
     <section className="relative pt-10 pb-12 sm:pt-14 sm:pb-16 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto text-center">
@@ -26,10 +26,10 @@ export default function Hero({ onNavigateSection }) {
           </a>
 
           <a
-            href="/#contact"
+            href="/classes#class-registration"
             onClick={(e) => {
               e.preventDefault();
-              onNavigateSection("contact");
+              onNavigateRegister();
             }}
             className="w-full sm:w-auto min-w-[185px] min-h-[44px] h-11 sm:h-12 inline-flex items-center justify-center rounded-full border border-white/80 bg-brand-light hover:bg-[#f5b462] px-6 sm:px-7 text-sm sm:text-[15px] font-semibold text-ink shadow-sm transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-page"
           >

@@ -83,7 +83,7 @@ export default function Navbar({
     >
       <nav
         aria-label="Primary"
-        className="max-w-6xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4"
+        className="w-full px-4 sm:px-6 h-full flex items-center justify-between gap-4"
       >
         <a
           href="/"

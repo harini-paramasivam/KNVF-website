@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   FaCalendarAlt,
   FaClock,
@@ -144,6 +144,27 @@ export default function ClassesPage() {
     skipRestoreFocusRef
   );
 
+  const scrollAndFocusRegistration = useCallback((behavior = "smooth") => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const formEl = document.getElementById("class-registration");
+        if (formEl) {
+          formEl.scrollIntoView({ behavior, block: "start" });
+        }
+        const nameInput = document.getElementById("reg-full-name");
+        if (nameInput) {
+          nameInput.focus({ preventScroll: true });
+        }
+      });
+    });
+  }, []);
+
+  useEffect(() => {
+    if (window.location.hash === "#class-registration") {
+      scrollAndFocusRegistration("smooth");
+    }
+  }, [scrollAndFocusRegistration]);
+
   const handleRegisterClick = (item) => {
     if (detailModalItem) {
       skipRestoreFocusRef.current = true;
@@ -151,17 +172,7 @@ export default function ClassesPage() {
     setSelectedClassId(item.id);
     setSelectedClassType(item.classType);
     setDetailModalItem(null);
-
-    requestAnimationFrame(() => {
-      const formEl = document.getElementById("class-registration");
-      if (formEl) {
-        formEl.scrollIntoView({ behavior: "smooth" });
-      }
-      const nameInput = document.getElementById("reg-full-name");
-      if (nameInput) {
-        nameInput.focus({ preventScroll: true });
-      }
-    });
+    scrollAndFocusRegistration("smooth");
   };
 
   return (
