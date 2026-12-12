@@ -1,6 +1,9 @@
 export const galleryImages = [
   {
-    src: "/gallery/story-09.jpg",
+    src: "/gallery/story-09.webp",
+    src640: "/gallery/story-09-640.webp",
+    width: 1280,
+    height: 719,
     title: "Harmony with Nature",
     caption:
       "Seekers of all ages coming together outdoors against the serene backdrop of green hills.",
@@ -10,7 +13,10 @@ export const galleryImages = [
     posClass: "object-[50%_55%]",
   },
   {
-    src: "/gallery/story-07.jpg",
+    src: "/gallery/story-07.webp",
+    src640: "/gallery/story-07-640.webp",
+    width: 1280,
+    height: 719,
     title: "Unity in Stillness",
     caption:
       "Participants gathered with Amma following an introductory Dhaya Yoga session.",
@@ -20,7 +26,10 @@ export const galleryImages = [
     posClass: "object-[50%_42%]",
   },
   {
-    src: "/gallery/story-02.jpg",
+    src: "/gallery/story-02.webp",
+    src640: "/gallery/story-02-640.webp",
+    width: 1280,
+    height: 960,
     title: "Voices of Wisdom",
     caption:
       "A full hall of listeners engaged in an inspiring spiritual discourse and shared reflection.",
@@ -30,7 +39,10 @@ export const galleryImages = [
     posClass: "object-center",
   },
   {
-    src: "/gallery/story-04.jpg",
+    src: "/gallery/story-04.webp",
+    src640: "/gallery/story-04-640.webp",
+    width: 1280,
+    height: 1097,
     title: "Morning Stillness",
     caption:
       "Participants practicing silent morning meditation together on woven mats in quiet focus.",
@@ -40,7 +52,10 @@ export const galleryImages = [
     posClass: "object-[50%_22%]",
   },
   {
-    src: "/gallery/story-05.jpg",
+    src: "/gallery/story-05.webp",
+    src640: "/gallery/story-05-640.webp",
+    width: 1599,
+    height: 899,
     title: "Celebrating Dedication",
     caption:
       "Honoring participants with certificates of completion for their commitment and growth.",
@@ -50,7 +65,10 @@ export const galleryImages = [
     posClass: "object-[50%_20%]",
   },
   {
-    src: "/gallery/story-06.jpg",
+    src: "/gallery/story-06.webp",
+    src640: "/gallery/story-06-640.webp",
+    width: 1024,
+    height: 1024,
     title: "Grace and Serenity",
     caption:
       "A calm portrait reflecting quiet strength, humility, and compassionate guidance.",
@@ -60,7 +78,10 @@ export const galleryImages = [
     posClass: "object-[50%_18%]",
   },
   {
-    src: "/gallery/story-03.jpg",
+    src: "/gallery/story-03.webp",
+    src640: "/gallery/story-03-640.webp",
+    width: 1280,
+    height: 960,
     title: "Shared Reflections",
     caption:
       "Community members seated in quiet attention during an auditorium gathering.",
@@ -70,7 +91,10 @@ export const galleryImages = [
     posClass: "object-center",
   },
   {
-    src: "/gallery/story-08.jpg",
+    src: "/gallery/story-08.webp",
+    src640: "/gallery/story-08-640.webp",
+    width: 2560,
+    height: 1706,
     title: "Words from the Heart",
     caption:
       "A candid moment of warmth and joy shared while speaking with the community.",
@@ -80,7 +104,10 @@ export const galleryImages = [
     posClass: "object-[50%_18%]",
   },
   {
-    src: "/gallery/story-01.jpg",
+    src: "/gallery/story-01.webp",
+    src640: "/gallery/story-01-640.webp",
+    width: 1600,
+    height: 1066,
     title: "Guided by Compassion",
     caption:
       "Amma addressing garlanded participants and families during a heartfelt gathering.",
@@ -90,7 +117,10 @@ export const galleryImages = [
     posClass: "object-[50%_38%]",
   },
   {
-    src: "/gallery/story-10.jpg",
+    src: "/gallery/story-10.webp",
+    src640: "/gallery/story-10-640.webp",
+    width: 1280,
+    height: 960,
     title: "Light of Awareness",
     caption:
       "Families, elders, and children gathered around the brass lamp in peaceful readiness.",
@@ -100,7 +130,10 @@ export const galleryImages = [
     posClass: "object-[50%_45%]",
   },
   {
-    src: "/gallery/story-11.jpg",
+    src: "/gallery/story-11.webp",
+    src640: "/gallery/story-11-640.webp",
+    width: 1599,
+    height: 1599,
     title: "Moments of Togetherness",
     caption:
       "A visual chronicle of teaching, shared presence, group fellowship, and silent meditation.",
@@ -110,7 +143,10 @@ export const galleryImages = [
     posClass: "object-center",
   },
   {
-    src: "/gallery/story-12.jpg",
+    src: "/gallery/story-12.webp",
+    src640: "/gallery/story-12-640.webp",
+    width: 3360,
+    height: 1888,
     title: "Strength in Community",
     caption:
       "Participants united on stage in shared gratitude, warmth, and fellowship.",

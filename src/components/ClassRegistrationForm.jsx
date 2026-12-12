@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   FaCheckCircle,
   FaExclamationCircle,
@@ -30,10 +30,34 @@ export default function ClassRegistrationForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitState, setSubmitState] = useState(null); // { type: 'success' | 'error', text: string }
 
+  const fullNameRef = useRef(null);
+  const emailRef = useRef(null);
+  const mobileRef = useRef(null);
+  const classTypeRef = useRef(null);
+  const classSelectRef = useRef(null);
+  const cityLocationRef = useRef(null);
+
   const selectedClass =
     classesList.find((c) => c.id === selectedClassId) || classesList[0];
   const classId = selectedClass.id;
   const classType = selectedClassType || selectedClass.classType;
+
+  const focusFirstError = (fieldErrorMap) => {
+    const orderedRefs = [
+      ["fullName", fullNameRef],
+      ["email", emailRef],
+      ["mobile", mobileRef],
+      ["classType", classTypeRef],
+      ["classId", classSelectRef],
+      ["cityLocation", cityLocationRef],
+    ];
+    for (const [key, ref] of orderedRefs) {
+      if (fieldErrorMap[key] && ref.current) {
+        requestAnimationFrame(() => ref.current?.focus());
+        return;
+      }
+    }
+  };
 
   const handleClassChange = (nextId) => {
     const found = classesList.find((c) => c.id === nextId);
@@ -86,6 +110,7 @@ export default function ClassRegistrationForm({
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       setSubmitState(null);
+      focusFirstError(validationErrors);
       return;
     }
 
@@ -120,6 +145,7 @@ export default function ClassRegistrationForm({
       if (!response.ok || payload.success !== true) {
         if (payload.fieldErrors) {
           setErrors(payload.fieldErrors);
+          focusFirstError(payload.fieldErrors);
         }
         setSubmitState({
           type: "error",
@@ -165,24 +191,24 @@ export default function ClassRegistrationForm({
     <section
       id="class-registration"
       aria-labelledby="registration-heading"
-      className="py-14 sm:py-20 px-5"
+      className="py-12 sm:py-16 px-4 sm:px-6 scroll-mt-20 md:scroll-mt-24"
     >
-      <div className="max-w-3xl mx-auto rounded-3xl bg-[#faf5ee] text-[#1f1812] border border-[#e6d5bf] p-6 sm:p-10 shadow-[0_18px_48px_rgba(0,0,0,0.18)]">
+      <div className="max-w-3xl mx-auto rounded-3xl bg-cream text-ink border border-[#e6d5bf] p-6 sm:p-10 shadow-[0_18px_48px_rgba(0,0,0,0.18)]">
         <div className="text-left mb-8">
-          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.22em] uppercase text-[#c96227]">
+          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.22em] uppercase text-brand-strong">
             <span
               aria-hidden="true"
-              className="w-6 h-[2px] bg-[#d98242] rounded-full"
+              className="w-6 h-[2px] bg-brand-strong rounded-full"
             />
             Class Registration
           </span>
           <h2
             id="registration-heading"
-            className="mt-2 text-2xl sm:text-3xl font-bold text-[#1f1812]"
+            className="mt-2 text-2xl sm:text-3xl font-bold text-ink"
           >
             Register for a Class
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-[#5c4b3e]">
+          <p className="mt-2 text-sm sm:text-base text-[#4a3b2f]">
             Complete the form below to register. Submissions are sent directly
             to Karunai Neri Valar Foundation.
           </p>
@@ -194,13 +220,16 @@ export default function ClassRegistrationForm({
             <div>
               <label
                 htmlFor="reg-full-name"
-                className="block text-sm font-semibold text-[#2d2219] mb-1.5"
+                className="block text-sm font-semibold text-ink mb-1.5"
               >
-                Full Name <span className="text-[#c94127]">*</span>
+                Full Name <span className="text-[#a3220d]">*</span>
               </label>
               <input
+                ref={fullNameRef}
                 id="reg-full-name"
+                name="fullName"
                 type="text"
+                autoComplete="name"
                 value={fullName}
                 onChange={(e) => {
                   setFullName(e.target.value);
@@ -210,10 +239,10 @@ export default function ClassRegistrationForm({
                 placeholder="Enter your full name"
                 aria-invalid={Boolean(errors.fullName)}
                 aria-describedby={errors.fullName ? "err-fullName" : undefined}
-                className="w-full rounded-xl bg-white border border-[#dccab3] px-4 py-2.5 text-sm text-[#1f1812] placeholder:text-[#9c8977] focus:outline-none focus:ring-2 focus:ring-[#d98242] focus:border-[#d98242]"
+                className="w-full min-h-[44px] rounded-xl bg-white border border-[#cbb79e] px-4 py-2.5 text-sm text-ink placeholder:text-[#6e5c4c] focus:outline-none focus:ring-3 focus:ring-brand-strong focus:border-brand-strong"
               />
               {errors.fullName && (
-                <p id="err-fullName" className="mt-1 text-xs text-[#b8321c]">
+                <p id="err-fullName" className="mt-1 text-xs font-medium text-[#a3220d]">
                   {errors.fullName}
                 </p>
               )}
@@ -222,13 +251,16 @@ export default function ClassRegistrationForm({
             <div>
               <label
                 htmlFor="reg-email"
-                className="block text-sm font-semibold text-[#2d2219] mb-1.5"
+                className="block text-sm font-semibold text-ink mb-1.5"
               >
-                Email Address <span className="text-[#c94127]">*</span>
+                Email Address <span className="text-[#a3220d]">*</span>
               </label>
               <input
+                ref={emailRef}
                 id="reg-email"
+                name="email"
                 type="email"
+                autoComplete="email"
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
@@ -238,10 +270,10 @@ export default function ClassRegistrationForm({
                 placeholder="you@example.com"
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? "err-email" : undefined}
-                className="w-full rounded-xl bg-white border border-[#dccab3] px-4 py-2.5 text-sm text-[#1f1812] placeholder:text-[#9c8977] focus:outline-none focus:ring-2 focus:ring-[#d98242] focus:border-[#d98242]"
+                className="w-full min-h-[44px] rounded-xl bg-white border border-[#cbb79e] px-4 py-2.5 text-sm text-ink placeholder:text-[#6e5c4c] focus:outline-none focus:ring-3 focus:ring-brand-strong focus:border-brand-strong"
               />
               {errors.email && (
-                <p id="err-email" className="mt-1 text-xs text-[#b8321c]">
+                <p id="err-email" className="mt-1 text-xs font-medium text-[#a3220d]">
                   {errors.email}
                 </p>
               )}
@@ -253,13 +285,16 @@ export default function ClassRegistrationForm({
             <div>
               <label
                 htmlFor="reg-mobile"
-                className="block text-sm font-semibold text-[#2d2219] mb-1.5"
+                className="block text-sm font-semibold text-ink mb-1.5"
               >
-                Mobile Number <span className="text-[#c94127]">*</span>
+                Mobile Number <span className="text-[#a3220d]">*</span>
               </label>
               <input
+                ref={mobileRef}
                 id="reg-mobile"
+                name="mobile"
                 type="tel"
+                autoComplete="tel"
                 value={mobile}
                 onChange={(e) => {
                   setMobile(e.target.value);
@@ -269,25 +304,26 @@ export default function ClassRegistrationForm({
                 placeholder="+91 98765 43210"
                 aria-invalid={Boolean(errors.mobile)}
                 aria-describedby={errors.mobile ? "err-mobile" : undefined}
-                className="w-full rounded-xl bg-white border border-[#dccab3] px-4 py-2.5 text-sm text-[#1f1812] placeholder:text-[#9c8977] focus:outline-none focus:ring-2 focus:ring-[#d98242] focus:border-[#d98242]"
+                className="w-full min-h-[44px] rounded-xl bg-white border border-[#cbb79e] px-4 py-2.5 text-sm text-ink placeholder:text-[#6e5c4c] focus:outline-none focus:ring-3 focus:ring-brand-strong focus:border-brand-strong"
               />
               {errors.mobile && (
-                <p id="err-mobile" className="mt-1 text-xs text-[#b8321c]">
+                <p id="err-mobile" className="mt-1 text-xs font-medium text-[#a3220d]">
                   {errors.mobile}
                 </p>
               )}
             </div>
 
             <div>
-              <span className="block text-sm font-semibold text-[#2d2219] mb-1.5">
-                Class Type <span className="text-[#c94127]">*</span>
+              <span className="block text-sm font-semibold text-ink mb-1.5">
+                Class Type <span className="text-[#a3220d]">*</span>
               </span>
               <div className="grid grid-cols-2 gap-2.5">
-                {["Online", "Direct"].map((mode) => {
+                {["Online", "Direct"].map((mode, idx) => {
                   const active = classType === mode;
                   return (
                     <button
                       key={mode}
+                      ref={idx === 0 ? classTypeRef : undefined}
                       type="button"
                       onClick={() => {
                         onSelectClassType(mode);
@@ -299,10 +335,10 @@ export default function ClassRegistrationForm({
                         }));
                       }}
                       aria-pressed={active}
-                      className={`rounded-xl py-2.5 px-4 text-sm font-semibold border transition cursor-pointer ${
+                      className={`min-h-[44px] rounded-xl py-2.5 px-4 text-sm font-semibold border transition cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-strong ${
                         active
-                          ? "bg-[#d98242] text-white border-[#d98242] shadow-xs"
-                          : "bg-white text-[#4a3b2f] border-[#dccab3] hover:border-[#d98242]"
+                          ? "bg-brand-strong text-white border-brand-strong shadow-xs"
+                          : "bg-white text-ink border-[#cbb79e] hover:border-brand-strong"
                       }`}
                     >
                       {mode}
@@ -311,7 +347,9 @@ export default function ClassRegistrationForm({
                 })}
               </div>
               {errors.classType && (
-                <p className="mt-1 text-xs text-[#b8321c]">{errors.classType}</p>
+                <p className="mt-1 text-xs font-medium text-[#a3220d]">
+                  {errors.classType}
+                </p>
               )}
             </div>
           </div>
@@ -320,16 +358,18 @@ export default function ClassRegistrationForm({
           <div>
             <label
               htmlFor="reg-class"
-              className="block text-sm font-semibold text-[#2d2219] mb-1.5"
+              className="block text-sm font-semibold text-ink mb-1.5"
             >
-              Select Class <span className="text-[#c94127]">*</span>
+              Select Class <span className="text-[#a3220d]">*</span>
             </label>
             <select
+              ref={classSelectRef}
               id="reg-class"
+              name="classId"
               value={classId}
               onChange={(e) => handleClassChange(e.target.value)}
               aria-invalid={Boolean(errors.classId)}
-              className="w-full rounded-xl bg-white border border-[#dccab3] px-4 py-2.5 text-sm text-[#1f1812] focus:outline-none focus:ring-2 focus:ring-[#d98242] focus:border-[#d98242]"
+              className="w-full min-h-[44px] rounded-xl bg-white border border-[#cbb79e] px-4 py-2.5 text-sm text-ink focus:outline-none focus:ring-3 focus:ring-brand-strong focus:border-brand-strong"
             >
               <optgroup label={CLASS_CATEGORIES.UPCOMING_ONLINE}>
                 {upcomingOnline.map((c) => (
@@ -354,7 +394,9 @@ export default function ClassRegistrationForm({
               </optgroup>
             </select>
             {errors.classId && (
-              <p className="mt-1 text-xs text-[#b8321c]">{errors.classId}</p>
+              <p className="mt-1 text-xs font-medium text-[#a3220d]">
+                {errors.classId}
+              </p>
             )}
           </div>
 
@@ -362,18 +404,21 @@ export default function ClassRegistrationForm({
           <div>
             <label
               htmlFor="reg-city"
-              className="block text-sm font-semibold text-[#2d2219] mb-1.5"
+              className="block text-sm font-semibold text-ink mb-1.5"
             >
               City / Location{" "}
               {classType === "Direct" ? (
-                <span className="text-[#c94127]">* (Required for Direct class)</span>
+                <span className="text-[#a3220d]">* (Required for Direct class)</span>
               ) : (
-                <span className="text-[#7c6958] font-normal">(Optional)</span>
+                <span className="text-[#5c4b3e] font-normal">(Optional)</span>
               )}
             </label>
             <input
+              ref={cityLocationRef}
               id="reg-city"
+              name="cityLocation"
               type="text"
+              autoComplete="address-level2"
               value={cityLocation}
               onChange={(e) => {
                 setCityLocation(e.target.value);
@@ -387,10 +432,10 @@ export default function ClassRegistrationForm({
               }
               aria-invalid={Boolean(errors.cityLocation)}
               aria-describedby={errors.cityLocation ? "err-city" : undefined}
-              className="w-full rounded-xl bg-white border border-[#dccab3] px-4 py-2.5 text-sm text-[#1f1812] placeholder:text-[#9c8977] focus:outline-none focus:ring-2 focus:ring-[#d98242] focus:border-[#d98242]"
+              className="w-full min-h-[44px] rounded-xl bg-white border border-[#cbb79e] px-4 py-2.5 text-sm text-ink placeholder:text-[#6e5c4c] focus:outline-none focus:ring-3 focus:ring-brand-strong focus:border-brand-strong"
             />
             {errors.cityLocation && (
-              <p id="err-city" className="mt-1 text-xs text-[#b8321c]">
+              <p id="err-city" className="mt-1 text-xs font-medium text-[#a3220d]">
                 {errors.cityLocation}
               </p>
             )}
@@ -400,18 +445,19 @@ export default function ClassRegistrationForm({
           <div>
             <label
               htmlFor="reg-message"
-              className="block text-sm font-semibold text-[#2d2219] mb-1.5"
+              className="block text-sm font-semibold text-ink mb-1.5"
             >
               Message / Additional Information{" "}
-              <span className="text-[#7c6958] font-normal">(Optional)</span>
+              <span className="text-[#5c4b3e] font-normal">(Optional)</span>
             </label>
             <textarea
               id="reg-message"
+              name="message"
               rows={3}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Any questions, preferred batch notes, or additional information"
-              className="w-full rounded-xl bg-white border border-[#dccab3] px-4 py-2.5 text-sm text-[#1f1812] placeholder:text-[#9c8977] focus:outline-none focus:ring-2 focus:ring-[#d98242] focus:border-[#d98242]"
+              className="w-full min-h-[44px] rounded-xl bg-white border border-[#cbb79e] px-4 py-2.5 text-sm text-ink placeholder:text-[#6e5c4c] focus:outline-none focus:ring-3 focus:ring-brand-strong focus:border-brand-strong"
             />
           </div>
 
@@ -427,9 +473,9 @@ export default function ClassRegistrationForm({
               }`}
             >
               {submitState.type === "success" ? (
-                <FaCheckCircle className="text-emerald-600 text-lg shrink-0 mt-0.5" />
+                <FaCheckCircle aria-hidden="true" className="text-emerald-700 text-lg shrink-0 mt-0.5" />
               ) : (
-                <FaExclamationCircle className="text-red-600 text-lg shrink-0 mt-0.5" />
+                <FaExclamationCircle aria-hidden="true" className="text-red-700 text-lg shrink-0 mt-0.5" />
               )}
               <p>{submitState.text}</p>
             </div>
@@ -438,7 +484,7 @@ export default function ClassRegistrationForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#d98242] hover:bg-[#c56c2e] disabled:opacity-65 disabled:cursor-not-allowed text-white font-semibold text-sm sm:text-base py-3.5 px-6 shadow-md transition cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#d98242]/40"
+            className="w-full min-h-[44px] inline-flex items-center justify-center gap-2.5 rounded-full bg-brand-strong hover:bg-brand-strong-hover disabled:opacity-65 disabled:cursor-not-allowed text-white font-semibold text-sm sm:text-base py-3.5 px-6 shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-strong focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
           >
             {isSubmitting ? (
               <>

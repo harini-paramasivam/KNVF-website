@@ -1,20 +1,47 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand: #d98242;
+  --color-brand-light: #f0a64d;
+  --color-brand-strong: #a9541a;
+  --color-brand-strong-hover: #914513;
+  --color-page: #b65914;
+  --color-ink: #1f1812;
+  --color-cream: #faf5ee;
+}
+
+:root {
+  --color-brand: #d98242;
+  --color-brand-light: #f0a64d;
+  --color-brand-strong: #a9541a;
+  --color-brand-strong-hover: #914513;
+  --color-page: #b65914;
+  --color-ink: #1f1812;
+  --color-cream: #faf5ee;
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 92px;
+  }
 }
 
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  background-color: #d98242;
+  background-color: var(--color-page);
   color: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .knvf-gradient {
-  background: #d98242;
+  background-color: var(--color-page);
 }
 
 @keyframes knvfShadeBottomToTop {
@@ -52,9 +79,25 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .knvf-shade-sweep,
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
+
   .bento-reveal {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }

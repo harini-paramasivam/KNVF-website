@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 
 export default function Navbar({
@@ -8,6 +8,8 @@ export default function Navbar({
   onNavigateClasses,
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const headerRef = useRef(null);
+  const menuButtonRef = useRef(null);
 
   const navItems = [
     { label: "About", target: "about" },
@@ -22,11 +24,46 @@ export default function Navbar({
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
-    const handleEsc = (e) => {
-      if (e.key === "Escape") setMobileMenuOpen(false);
+
+    const closeMenu = (restoreFocus = false) => {
+      setMobileMenuOpen(false);
+      if (restoreFocus) {
+        requestAnimationFrame(() => menuButtonRef.current?.focus());
+      }
     };
+
+    const handleEsc = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeMenu(true);
+      }
+    };
+
+    const handlePointerDown = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        closeMenu(false);
+      }
+    };
+
+    const mql = window.matchMedia("(min-width: 768px)");
+    const handleMediaChange = (e) => {
+      if (e.matches) closeMenu(false);
+    };
+    const handleResize = () => {
+      if (window.innerWidth >= 768) closeMenu(false);
+    };
+
     window.addEventListener("keydown", handleEsc);
-    return () => window.removeEventListener("keydown", handleEsc);
+    document.addEventListener("pointerdown", handlePointerDown);
+    mql.addEventListener("change", handleMediaChange);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("keydown", handleEsc);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      mql.removeEventListener("change", handleMediaChange);
+      window.removeEventListener("resize", handleResize);
+    };
   }, [mobileMenuOpen]);
 
   const handleItemClick = (e, item) => {
@@ -40,10 +77,13 @@ export default function Navbar({
   };
 
   return (
-    <header className="w-full bg-black/30 backdrop-blur-md border-b border-white/10">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 w-full h-[72px] md:h-[80px] bg-[#8c440f] border-b border-white/15 shadow-sm"
+    >
       <nav
         aria-label="Primary"
-        className="w-full px-4 sm:px-6 lg:px-8 h-[80px] sm:h-[84px] flex items-center justify-between gap-4"
+        className="max-w-6xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4"
       >
         <a
           href="/"
@@ -53,17 +93,23 @@ export default function Navbar({
             onNavigateHome();
           }}
           aria-label="Karunai Neri Valar Foundation Home"
-          className="inline-flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 rounded-md"
+          className="inline-flex items-center min-h-[44px] shrink-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-light focus-visible:ring-offset-2 focus-visible:ring-offset-[#8c440f] rounded-md"
         >
           <img
-            src="/knvf-logo.png"
+            src="/knvf-logo.webp"
+            srcSet="/knvf-logo-160.webp 160w, /knvf-logo.webp 490w"
+            sizes="(min-width: 768px) 60px, 52px"
+            width={490}
+            height={524}
+            loading="eager"
+            fetchPriority="high"
             alt="Karunai Neri Valar Foundation Official Logo"
-            className="h-[58px] sm:h-[64px] w-auto object-contain block"
+            className="h-[52px] md:h-[58px] w-auto object-contain block"
           />
         </a>
 
         {/* Desktop & Tablet Navigation */}
-        <div className="hidden md:flex items-center md:gap-6 lg:gap-8 text-sm font-medium text-white/95">
+        <div className="hidden md:flex items-center md:gap-5 lg:gap-7 text-sm font-medium text-white">
           {navItems.map((item) =>
             item.isClasses ? (
               <a
@@ -71,10 +117,10 @@ export default function Navbar({
                 href={item.href}
                 onClick={(e) => handleItemClick(e, item)}
                 aria-current={isClassesPage ? "page" : undefined}
-                className={`inline-flex items-center whitespace-nowrap px-3.5 py-1.5 rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 ${
+                className={`inline-flex items-center min-h-[44px] whitespace-nowrap px-4 py-2 rounded-full transition focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-light focus-visible:ring-offset-2 focus-visible:ring-offset-[#8c440f] ${
                   isClassesPage
-                    ? "bg-[#f0a64d] text-[#1f1812] font-semibold shadow-xs"
-                    : "hover:text-amber-200"
+                    ? "bg-brand-light text-ink font-semibold shadow-xs"
+                    : "hover:text-[#f8e3bd]"
                 }`}
               >
                 {item.label}
@@ -84,7 +130,7 @@ export default function Navbar({
                 key={item.target}
                 href={`/#${item.target}`}
                 onClick={(e) => handleItemClick(e, item)}
-                className="inline-flex items-center whitespace-nowrap py-1 hover:text-amber-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 rounded"
+                className="inline-flex items-center min-h-[44px] whitespace-nowrap px-2 py-2 hover:text-[#f8e3bd] transition focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-light focus-visible:ring-offset-2 focus-visible:ring-offset-[#8c440f] rounded-md"
               >
                 {item.label}
               </a>
@@ -94,24 +140,25 @@ export default function Navbar({
 
         {/* Mobile Hamburger Button */}
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-nav-menu"
           aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/25 bg-white/10 text-white hover:bg-white/20 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+          className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-white/30 bg-[#7d3c0d] text-white hover:bg-[#6d330a] transition cursor-pointer focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-light focus-visible:ring-offset-2 focus-visible:ring-offset-[#8c440f]"
         >
-          {mobileMenuOpen ? <FaTimes className="text-lg" /> : <FaBars className="text-lg" />}
+          {mobileMenuOpen ? <FaTimes className="text-lg" aria-hidden="true" /> : <FaBars className="text-lg" aria-hidden="true" />}
         </button>
       </nav>
 
-      {/* Expandable Mobile Navigation Drawer */}
+      {/* Overlay Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div
           id="mobile-nav-menu"
-          className="md:hidden border-t border-white/15 bg-black/45 backdrop-blur-md px-5 py-4"
+          className="md:hidden absolute top-full inset-x-0 z-50 border-t border-white/20 bg-[#7d3c0d] px-4 py-4 shadow-2xl"
         >
-          <div className="max-w-[1200px] mx-auto flex flex-col gap-2 text-sm font-medium text-white">
+          <div className="max-w-6xl mx-auto flex flex-col gap-1.5 text-sm font-medium text-white">
             {navItems.map((item) =>
               item.isClasses ? (
                 <a
@@ -119,9 +166,9 @@ export default function Navbar({
                   href={item.href}
                   onClick={(e) => handleItemClick(e, item)}
                   aria-current={isClassesPage ? "page" : undefined}
-                  className={`px-3.5 py-2.5 rounded-xl transition ${
+                  className={`min-h-[44px] flex items-center px-4 py-2.5 rounded-xl transition focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-light ${
                     isClassesPage
-                      ? "bg-[#f0a64d] text-[#1f1812] font-semibold"
+                      ? "bg-brand-light text-ink font-semibold"
                       : "hover:bg-white/10"
                   }`}
                 >
@@ -132,7 +179,7 @@ export default function Navbar({
                   key={item.target}
                   href={`/#${item.target}`}
                   onClick={(e) => handleItemClick(e, item)}
-                  className="px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition"
+                  className="min-h-[44px] flex items-center px-4 py-2.5 rounded-xl hover:bg-white/10 transition focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-light"
                 >
                   {item.label}
                 </a>

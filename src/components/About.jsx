@@ -1,28 +1,37 @@
 export default function About() {
   return (
-    <section id="about" className="pt-2 pb-12 sm:pt-4 sm:pb-14 px-5 sm:px-6">
+    <section
+      id="about"
+      className="py-12 sm:py-16 px-4 sm:px-6 scroll-mt-20 md:scroll-mt-24"
+    >
       <div
         id="amma"
-        className="max-w-[1200px] mx-auto rounded-3xl bg-white text-black border border-black/10 p-6 sm:p-9 lg:p-11 shadow-[0_12px_40px_rgba(0,0,0,0.12)]"
+        className="scroll-mt-20 md:scroll-mt-24 max-w-6xl mx-auto rounded-3xl bg-white text-ink border border-black/10 p-6 sm:p-10 lg:p-12 shadow-[0_12px_40px_rgba(0,0,0,0.12)]"
       >
-        <div className="grid md:grid-cols-[240px_1fr] lg:grid-cols-[260px_1fr] gap-8 lg:gap-12 items-start">
-          <div className="flex justify-center md:justify-start">
+        <div className="grid md:grid-cols-[260px_1fr] lg:grid-cols-[300px_1fr] gap-8 lg:gap-12 items-start">
+          <div className="flex justify-center md:justify-start md:sticky md:top-28">
             <img
-              src="/Amma.jpeg"
+              src="/Amma.webp"
+              srcSet="/Amma-640.webp 640w, /Amma.webp 1280w"
+              sizes="(min-width: 1024px) 288px, (min-width: 640px) 256px, 224px"
+              width={1280}
+              height={1280}
+              loading="eager"
+              decoding="async"
               alt="Dhayavu Prabhavathi Amma"
-              className="w-52 sm:w-60 aspect-square object-cover rounded-full border-4 border-black/10 shadow-[0_0_35px_rgba(0,0,0,0.12)]"
+              className="w-56 sm:w-64 lg:w-72 aspect-square object-cover rounded-full border-4 border-black/10 shadow-[0_0_35px_rgba(0,0,0,0.12)]"
             />
           </div>
 
           <div className="text-left">
-            <p className="text-xs tracking-[0.25em] uppercase text-black/75 mb-2">
+            <p className="text-xs tracking-[0.25em] uppercase text-[#4a3b2f] mb-2">
               Founder &amp; Spiritual Guide
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-black mb-5">
+            <h2 className="text-2xl sm:text-3xl font-bold text-ink mb-5">
               About Dhayavu Prabhavathi Amma
             </h2>
 
-            <div className="space-y-4 text-sm sm:text-[15px] text-black leading-relaxed">
+            <div className="max-w-[68ch] space-y-4 text-sm sm:text-[15.5px] text-ink leading-relaxed">
               <p>
                 Dhayavu Prabhavathi Amma is a renowned spiritual guru, speaker,
                 and Founder-President of the Karunai Neri Valar Foundation
