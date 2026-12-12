@@ -22,12 +22,12 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 76px;
 }
 
 @media (min-width: 768px) {
   html {
-    scroll-padding-top: 92px;
+    scroll-padding-top: 88px;
   }
 }
 

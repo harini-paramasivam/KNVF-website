@@ -2,11 +2,11 @@ export default function About() {
   return (
     <section
       id="about"
-      className="py-12 sm:py-16 px-4 sm:px-6 scroll-mt-20 md:scroll-mt-24"
+      className="py-12 sm:py-16 px-4 sm:px-6"
     >
       <div
         id="amma"
-        className="scroll-mt-20 md:scroll-mt-24 max-w-6xl mx-auto rounded-3xl bg-white text-ink border border-black/10 p-6 sm:p-10 lg:p-12 shadow-[0_12px_40px_rgba(0,0,0,0.12)]"
+        className="max-w-6xl mx-auto rounded-3xl bg-white text-ink border border-black/10 p-6 sm:p-10 lg:p-12 shadow-[0_12px_40px_rgba(0,0,0,0.12)]"
       >
         <div className="grid md:grid-cols-[260px_1fr] lg:grid-cols-[300px_1fr] gap-8 lg:gap-12 items-start">
           <div className="flex justify-center md:justify-start md:sticky md:top-28">

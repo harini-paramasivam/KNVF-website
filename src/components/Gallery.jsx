@@ -106,7 +106,7 @@ export default function Gallery() {
       id="gallery"
       ref={sectionRef}
       aria-labelledby="gallery-heading"
-      className="py-12 sm:py-16 px-4 sm:px-6 bg-cream text-ink border-y border-[#e8d9c5] scroll-mt-20 md:scroll-mt-24"
+      className="py-12 sm:py-16 px-4 sm:px-6 bg-cream text-ink border-y border-[#e8d9c5]"
     >
       <div className="max-w-6xl mx-auto">
         {/* Section Header + Counter & Autoplay */}

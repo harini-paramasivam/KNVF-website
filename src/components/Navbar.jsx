@@ -92,24 +92,26 @@ export default function Navbar({
             setMobileMenuOpen(false);
             onNavigateHome();
           }}
-          aria-label="Karunai Neri Valar Foundation Home"
-          className="inline-flex items-center min-h-[44px] shrink-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-light focus-visible:ring-offset-2 focus-visible:ring-offset-[#8c440f] rounded-md"
+          className="inline-flex items-center gap-2 sm:gap-3 min-h-[44px] min-w-0 shrink focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-light focus-visible:ring-offset-2 focus-visible:ring-offset-[#8c440f] rounded-md"
         >
           <img
             src="/knvf-logo.webp"
             srcSet="/knvf-logo-160.webp 160w, /knvf-logo.webp 490w"
-            sizes="(min-width: 768px) 60px, 52px"
+            sizes="(min-width: 768px) 60px, 48px"
             width={490}
             height={524}
             loading="eager"
             fetchPriority="high"
-            alt="Karunai Neri Valar Foundation Official Logo"
-            className="h-[52px] md:h-[58px] w-auto object-contain block"
+            alt=""
+            className="h-[46px] sm:h-[52px] md:h-[58px] w-auto object-contain block shrink-0"
           />
+          <span className="font-bold text-white tracking-tight leading-tight text-[13.5px] min-[400px]:text-[15px] sm:text-lg md:text-base lg:text-xl truncate">
+            Karunai Neri Valar Foundation
+          </span>
         </a>
 
         {/* Desktop & Tablet Navigation */}
-        <div className="hidden md:flex items-center md:gap-5 lg:gap-7 text-sm font-medium text-white">
+        <div className="hidden md:flex items-center md:gap-2.5 lg:gap-7 md:mr-2 lg:mr-10 xl:mr-24 text-[13px] lg:text-sm font-medium text-white shrink-0">
           {navItems.map((item) =>
             item.isClasses ? (
               <a
@@ -117,7 +119,7 @@ export default function Navbar({
                 href={item.href}
                 onClick={(e) => handleItemClick(e, item)}
                 aria-current={isClassesPage ? "page" : undefined}
-                className={`inline-flex items-center min-h-[44px] whitespace-nowrap px-4 py-2 rounded-full transition focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-light focus-visible:ring-offset-2 focus-visible:ring-offset-[#8c440f] ${
+                className={`inline-flex items-center min-h-[44px] whitespace-nowrap px-3 lg:px-4 py-2 rounded-full transition focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-light focus-visible:ring-offset-2 focus-visible:ring-offset-[#8c440f] ${
                   isClassesPage
                     ? "bg-brand-light text-ink font-semibold shadow-xs"
                     : "hover:text-[#f8e3bd]"
@@ -130,7 +132,7 @@ export default function Navbar({
                 key={item.target}
                 href={`/#${item.target}`}
                 onClick={(e) => handleItemClick(e, item)}
-                className="inline-flex items-center min-h-[44px] whitespace-nowrap px-2 py-2 hover:text-[#f8e3bd] transition focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-light focus-visible:ring-offset-2 focus-visible:ring-offset-[#8c440f] rounded-md"
+                className="inline-flex items-center min-h-[44px] whitespace-nowrap px-1.5 lg:px-2 py-2 hover:text-[#f8e3bd] transition focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand-light focus-visible:ring-offset-2 focus-visible:ring-offset-[#8c440f] rounded-md"
               >
                 {item.label}
               </a>

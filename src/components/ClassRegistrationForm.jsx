@@ -191,7 +191,7 @@ export default function ClassRegistrationForm({
     <section
       id="class-registration"
       aria-labelledby="registration-heading"
-      className="py-12 sm:py-16 px-4 sm:px-6 scroll-mt-20 md:scroll-mt-24"
+      className="py-12 sm:py-16 px-4 sm:px-6"
     >
       <div className="max-w-3xl mx-auto rounded-3xl bg-cream text-ink border border-[#e6d5bf] p-6 sm:p-10 shadow-[0_18px_48px_rgba(0,0,0,0.18)]">
         <div className="text-left mb-8">

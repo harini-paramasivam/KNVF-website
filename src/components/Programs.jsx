@@ -20,7 +20,7 @@ export default function Programs({ onOpenFeedingHope }) {
   return (
     <section
       id="programs"
-      className="py-12 sm:py-16 px-4 sm:px-6 scroll-mt-20 md:scroll-mt-24"
+      className="py-12 sm:py-16 px-4 sm:px-6"
     >
       <div className="max-w-6xl mx-auto">
         {/* Featured Program Card: Feeding Hope */}

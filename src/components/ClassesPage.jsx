@@ -198,7 +198,7 @@ export default function ClassesPage() {
       <section
         id="upcoming-online-classes"
         aria-labelledby="heading-upcoming-online"
-        className="py-10 sm:py-14 px-4 sm:px-6 scroll-mt-20 md:scroll-mt-24"
+        className="py-10 sm:py-14 px-4 sm:px-6"
       >
         <div className="max-w-6xl mx-auto">
           <div className="mb-8 text-left">
@@ -231,7 +231,7 @@ export default function ClassesPage() {
       <section
         id="ongoing-online-classes"
         aria-labelledby="heading-ongoing-online"
-        className="py-10 sm:py-14 px-4 sm:px-6 scroll-mt-20 md:scroll-mt-24"
+        className="py-10 sm:py-14 px-4 sm:px-6"
       >
         <div className="max-w-6xl mx-auto">
           <div className="mb-8 text-left">
@@ -330,7 +330,7 @@ export default function ClassesPage() {
       <section
         id="upcoming-direct-classes"
         aria-labelledby="heading-upcoming-direct"
-        className="py-10 sm:py-14 px-4 sm:px-6 scroll-mt-20 md:scroll-mt-24"
+        className="py-10 sm:py-14 px-4 sm:px-6"
       >
         <div className="max-w-6xl mx-auto">
           <div className="mb-8 text-left">
